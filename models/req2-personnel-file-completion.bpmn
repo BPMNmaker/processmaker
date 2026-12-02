@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_01"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:process id="req2" isExecutable="true" name="درخواست تکمیل پرونده پرسنلی">
+
+    <bpmn:startEvent id="start_req2" name="شروع فرآیند">
+      <bpmn:outgoing>Flow_start_req2</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:userTask id="task_req2_employee" name="تکمیل اطلاعات Personnel File">
+      <bpmn:incoming>Flow_start_req2</bpmn:incoming>
+      <bpmn:outgoing>Flow_task_req2_employee</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="gw_req2_hr_review" name="بررسی ресурurs">
+      <bpmn:incoming>Flow_task_req2_employee</bpmn:incoming>
+      <bpmn:outgoing>Flow_gw_to_review</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_to_end</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="task_req2_hr_review" name="بررسی توسط منابع انسانی">
+      <bpmn:incoming>Flow_gw_to_review</bpmn:incoming>
+      <bpmn:outgoing>Flow_task_req2_hr_review_to_end</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:endEvent id="end_req2" name="پایان فرآیند">
+      <bpmn:incoming>Flow_task_req2_hr_review_to_end</bpmn:incoming>
+      <bpmn:incoming>Flow_gw_to_end</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_start_req2" sourceRef="start_req2" targetRef="task_req2_employee"/>
+    <bpmn:sequenceFlow id="Flow_task_req2_employee" sourceRef="task_req2_employee" targetRef="gw_req2_hr_review"/>
+    <bpmn:sequenceFlow id="Flow_gw_to_review" sourceRef="gw_req2_hr_review" targetRef="task_req2_hr_review"/>
+    <bpmn:sequenceFlow id="Flow_gw_to_end" sourceRef="gw_req2_hr_review" targetRef="end_req2"/>
+    <bpmn:sequenceFlow id="Flow_task_req2_hr_review_to_end" sourceRef="task_req2_hr_review" targetRef="end_req2"/>
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_req2">
+    <bpmndi:BPMNPlane id="BPMNPlane_req2" bpmnElement="req2">
+      <bpmndi:BPMNShape id="BPMNShape_start_req2" bpmnElement="start_req2">
+        <dc:Bounds x="100" y="100" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_task_req2_employee" bpmnElement="task_req2_employee">
+        <dc:Bounds x="200" y="90" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_gw_req2_hr_review" bpmnElement="gw_req2_hr_review">
+        <dc:Bounds x="350" y="95" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_task_req2_hr_review" bpmnElement="task_req2_hr_review">
+        <dc:Bounds x="450" y="80" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_end_req2" bpmnElement="end_req2">
+        <dc:Bounds x="600" y="100" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_start_req2" bpmnElement="Flow_start_req2"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_task_req2_employee" bpmnElement="Flow_task_req2_employee"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_gw_to_review" bpmnElement="Flow_gw_to_review"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_gw_to_end" bpmnElement="Flow_gw_to_end"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_task_req2_hr_review_to_end" bpmnElement="Flow_task_req2_hr_review_to_end"/>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</bpmn:definitions>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_02"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:process id="req1" isExecutable="true" name="درخواست اطلاعات کارمندی HRIS">
+
+    <bpmn:startEvent id="start_req1" name="شروع فرآیند">
+      <bpmn:outgoing>Flow_start_req1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:userTask id="task_req1_employee" name="تکمیل اطلاعات کارمندی">
+      <bpmn:incoming>Flow_start_req1</bpmn:incoming>
+      <bpmn:outgoing>Flow_task_req1_employee</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="task_req1_hr_review" name="بررسی توسط منابع انسانی">
+      <bpmn:incoming>Flow_task_req1_employee</bpmn:incoming>
+      <bpmn:outgoing>Flow_task_req1_hr_review_to_end</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:endEvent id="end_req1" name="پایان فرآیند">
+      <bpmn:incoming>Flow_task_req1_hr_review_to_end</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_start_req1" sourceRef="start_req1" targetRef="task_req1_employee"/>
+    <bpmn:sequenceFlow id="Flow_task_req1_employee" sourceRef="task_req1_employee" targetRef="task_req1_hr_review"/>
+    <bpmn:sequenceFlow id="Flow_task_req1_hr_review_to_end" sourceRef="task_req1_hr_review" targetRef="end_req1"/>
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_req1">
+    <bpmndi:BPMNPlane id="BPMNPlane_req1" bpmnElement="req1">
+      <bpmndi:BPMNShape id="BPMNShape_start_req1" bpmnElement="start_req1">
+        <dc:Bounds x="100" y="100" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_task_req1_employee" bpmnElement="task_req1_employee">
+        <dc:Bounds x="200" y="90" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_task_req1_hr_review" bpmnElement="task_req1_hr_review">
+        <dc:Bounds x="350" y="90" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_end_req1" bpmnElement="end_req1">
+        <dc:Bounds x="500" y="100" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_start_req1" bpmnElement="Flow_start_req1"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_task_req1_employee" bpmnElement="Flow_task_req1_employee"/>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_task_req1_hr_review_to_end" bpmnElement="Flow_task_req1_hr_review_to_end"/>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</bpmn:definitions>
