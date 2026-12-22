@@ -17,7 +17,7 @@ Route::prefix('api/1.0')->name('api.')->group(function () {
     Route::post('process_events/{process}', [ProcessController::class, 'triggerStartEvent'])->name('process_events.trigger')->middleware('can:start,process');
 
     // Update task
-    Route::put('tasks/{task}', [TaskController::class, 'update'])->name('tasks.update')->middleware('can:update,task');
+    Route::put("tasks/{task}", [TaskController::class, "update"])->name("tasks.update")->middleware("can:update,task");
 
     // Trigger intermediate event
     Route::post('requests/{request}/events/{event}', [ProcessRequestController::class, 'activateIntermediateEvent'])->name('requests.update,request');
